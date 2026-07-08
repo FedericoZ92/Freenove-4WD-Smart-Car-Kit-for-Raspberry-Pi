@@ -830,9 +830,10 @@ class mywindow(QMainWindow, Ui_Client):
                     l = "Left:" + Massage[1] + 'V' + ' ' + "Right:" + Massage[2] + 'V'
                     self.L.send(l)
                 elif cmd.CMD_POWER in Massage:
-                    percent_power = int((float(Massage[1]) - 7) / 1.40 * 100)
+                    if len(Massage) > 1:
+                        percent_power = int((float(Massage[1]) - 7) / 1.40 * 100)
+                        self.Pb.send(percent_power)
                     # self.progress_Power.setValue(percent_power)
-                    self.Pb.send(percent_power)
 
     def is_valid_jpg(self, jpg_file):
         try:
