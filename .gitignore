@@ -1,3 +1,6 @@
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Downloaded model binaries
+models/*.onnx
